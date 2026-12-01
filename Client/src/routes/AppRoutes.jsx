@@ -36,15 +36,19 @@ import DiscoverPage from '../pages/DiscoverPage/DiscoverPage';
 import JournalPage from '../pages/JournalPage/JournalPage';
 import Favorites from '../pages/food/Favorites';
 import IngredientDetection from '../pages/ingredient-detection/IngredientDetection';
+import LandingPage from '../pages/landing/LandingPage';
 
 function HomeRedirect() {
   const location = useLocation();
-  return <Navigate to={{ pathname: '/', search: location.search }} replace />;
+  return <Navigate to={{ pathname: '/app', search: location.search }} replace />;
 }
 
 export default function AppRoutes() {
   return (
     <Routes>
+      {/* ── Public landing page (indexed by search engines) ── */}
+      <Route path="/" element={<LandingPage />} />
+
       <Route element={<AuthLayout />}>
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
@@ -62,13 +66,13 @@ export default function AppRoutes() {
         }
       >
         {/* ── TRANG MẶC ĐỊNH: Discover (Tổng quan + Khám phá + Kế hoạch) ── */}
-        <Route path="/" element={<DiscoverPage />} />
+        <Route path="/app" element={<DiscoverPage />} />
         <Route path="/home" element={<HomeRedirect />} />
 
         {/* Redirects từ routes cũ → đúng tab */}
-        <Route path="/dashboard" element={<Navigate to="/?tab=overview" replace />} />
-        <Route path="/meal-suggestions" element={<Navigate to="/?tab=discover" replace />} />
-        <Route path="/meal-suggestion" element={<Navigate to="/?tab=plan" replace />} />
+        <Route path="/dashboard" element={<Navigate to="/app?tab=overview" replace />} />
+        <Route path="/meal-suggestions" element={<Navigate to="/app?tab=discover" replace />} />
+        <Route path="/meal-suggestion" element={<Navigate to="/app?tab=plan" replace />} />
         <Route path="/favorites" element={<Favorites />} />
         <Route path="/ingredient-detection" element={<IngredientDetection />} />
 

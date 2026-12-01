@@ -6,7 +6,7 @@ export default function AuthLayout() {
   const { user, loading } = useAuth();
 
   if (!loading && user) {
-    return <Navigate to={user.role === 'Admin' ? '/admin' : '/'} replace />;
+    return <Navigate to={user.role === 'Admin' ? '/admin' : '/app'} replace />;
   }
 
   return (

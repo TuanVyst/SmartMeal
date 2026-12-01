@@ -4,6 +4,8 @@ import { useNavigate, Link } from 'react-router-dom';
 import { GoogleLogin } from '@react-oauth/google';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { useResendCountdown } from '../../hooks/useResendCountdown';
+import useSEO from '../../hooks/useSEO';
+import { AUTH_PAGE_META } from '../../seo/landingContent';
 
 export default function Login() {
   const [form, setForm] = useState({ emailOrUsername: '', password: '' });
@@ -19,6 +21,7 @@ export default function Login() {
   const [resending, setResending] = useState(false);
   const [resendNotice, setResendNotice] = useState('');
   const navigate = useNavigate();
+  useSEO(AUTH_PAGE_META.login);
 
   const googleBtnContainerRef = useRef(null);
   const [googleBtnWidth, setGoogleBtnWidth] = useState(380);
@@ -77,7 +80,7 @@ export default function Login() {
       } else if (result.role === 'Admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate('/app');
       }
     } catch (err) {
       if (err.code === 'ERR_NETWORK' || !err.response) {
@@ -106,7 +109,7 @@ export default function Login() {
       if (result.role === 'Admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate('/app');
       }
     } catch (err) {
       if (err.code === 'ERR_NETWORK' || !err.response) {
@@ -126,7 +129,7 @@ export default function Login() {
       if (result.role === 'Admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate('/app');
       }
     } catch (err) {
       if (err.code === 'ERR_NETWORK' || !err.response) {

@@ -3,6 +3,8 @@ import { useAuth } from '../../context/AuthContext';
 import { useNavigate, Link } from 'react-router-dom';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import { useResendCountdown } from '../../hooks/useResendCountdown';
+import useSEO from '../../hooks/useSEO';
+import { AUTH_PAGE_META } from '../../seo/landingContent';
 
 export default function Register() {
   const [form, setForm] = useState({
@@ -25,6 +27,7 @@ export default function Register() {
   const [resending, setResending] = useState(false);
   const [resendNotice, setResendNotice] = useState('');
   const navigate = useNavigate();
+  useSEO(AUTH_PAGE_META.register);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
@@ -62,7 +65,7 @@ export default function Register() {
       } else if (result.role === 'Admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate('/app');
       }
     } catch (err) {
       if (err.response?.data?.message) {
@@ -88,7 +91,7 @@ export default function Register() {
       if (result.role === 'Admin') {
         navigate('/admin');
       } else {
-        navigate('/');
+        navigate('/app');
       }
     } catch (err) {
       if (err.response?.data?.message) {

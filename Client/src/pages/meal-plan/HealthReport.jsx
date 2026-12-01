@@ -206,11 +206,11 @@ const HealthReport = () => {
       localStorage.setItem(hasSeenReportKey, 'true');
     }
     sessionStorage.removeItem('allowHealthReportOnce');
-    navigate('/', { replace: true });
+    navigate('/app', { replace: true });
   };
 
   if (!isAllowedToView) {
-    return <Navigate to="/" replace />;
+    return <Navigate to="/app" replace />;
   }
 
   if (loading) {

@@ -87,7 +87,7 @@ export default function Sidebar() {
   const accountId = user?.accountId || user?.account_id;
 
   const navItems = [
-    { to: '/',                      icon: <FiHome size={20} />,      label: 'Khám phá',                    end: true },
+    { to: '/app',                   icon: <FiHome size={20} />,      label: 'Khám phá',                    end: true },
     { to: '/journal',               icon: <FiClipboard size={20} />, label: 'Nhật ký',                     end: false },
     { to: '/favorites',             icon: <FiHeart size={20} />,     label: 'Bộ sưu tập',                  end: false },
     { to: '/subscription',          icon: <FiAward size={20} />,     label: 'Gói Pro' },

@@ -411,7 +411,7 @@ export default function OnboardingSurvey({ onComplete }) {
     }}>
       <button 
         type="button" 
-        onClick={() => navigate('/')} 
+        onClick={() => navigate('/app')} 
         style={{ 
           position: 'absolute', top: 20, left: 20, display: 'flex', alignItems: 'center', gap: 8, 
           padding: '10px 16px', background: 'white', border: '1px solid #e2e8f0', borderRadius: 8, 

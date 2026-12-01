@@ -3,9 +3,12 @@ import { Link, useNavigate } from 'react-router-dom';
 import { FiEye, FiEyeOff, FiCheckCircle, FiArrowLeft, FiMail, FiLock } from 'react-icons/fi';
 import toast from 'react-hot-toast';
 import { authService } from '../../services/authService';
+import useSEO from '../../hooks/useSEO';
+import { AUTH_PAGE_META } from '../../seo/landingContent';
 
 export default function ForgotPassword() {
   const navigate = useNavigate();
+  useSEO(AUTH_PAGE_META.forgot);
   const [step, setStep] = useState(1); // 1: Email, 2: OTP + New Password
   const [email, setEmail] = useState('');
   const [otpCode, setOtpCode] = useState('');

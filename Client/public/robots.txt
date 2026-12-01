@@ -1,0 +1,24 @@
+User-agent: *
+Allow: /
+
+# Private application routes require an account and should not be indexed.
+Disallow: /app
+Disallow: /home
+Disallow: /dashboard
+Disallow: /journal
+Disallow: /nutrition
+Disallow: /meal-suggestion
+Disallow: /meal-suggestions
+Disallow: /profile
+Disallow: /admin
+Disallow: /subscription
+Disallow: /payment
+Disallow: /meal-plan
+Disallow: /health-survey
+Disallow: /recipe
+Disallow: /recipes
+Disallow: /ingredients
+Disallow: /favorites
+Disallow: /ingredient-detection
+
+Sitemap: https://smart-meal-three.vercel.app/sitemap.xml
