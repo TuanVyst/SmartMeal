@@ -105,16 +105,17 @@ export default function SubscriptionPlans() {
   const getFeaturesList = (featuresJson) => {
     try {
       const keys = JSON.parse(featuresJson || '[]');
+      const hiddenKeys = new Set(['ai_basic', 'ai_advanced']);
       const featureMap = {
-        ai_basic: 'Gợi ý món ăn AI cơ bản',
-        ai_advanced: 'Gợi ý thực đơn AI nâng cao & cá nhân hóa',
         meal_plan: 'Tạo kế hoạch ăn uống tự động',
         calorie_tracking: 'Theo dõi dinh dưỡng & nhật ký chi tiết',
         no_ads: 'Trải nghiệm mượt mà không quảng cáo',
         priority_support: 'Hỗ trợ khách hàng ưu tiên 24/7',
         family_sharing: 'Chia sẻ tài khoản gia đình (tối đa 4 người)',
       };
-      return keys.map(k => featureMap[k] || k);
+      return keys
+        .filter((k) => !hiddenKeys.has(k))
+        .map((k) => featureMap[k] || k);
     } catch {
       return ['Đầy đủ tính năng Pro'];
     }
@@ -156,7 +157,7 @@ export default function SubscriptionPlans() {
         <span className="badge-premium">SMARTMEAL PRO</span>
         <h1 className="plans-title">Nâng Cấp Sức Khỏe Toàn Diện</h1>
         <p className="plans-subtitle">
-          Mở khóa những tính năng phân tích và gợi ý thực đơn chuyên sâu hỗ trợ bởi trí tuệ nhân tạo (AI).
+          Mở khóa những tính năng phân tích dinh dưỡng và gợi ý thực đơn cá nhân hóa chuyên sâu.
         </p>
       </div>
 
@@ -258,15 +259,19 @@ export default function SubscriptionPlans() {
               </div>
 
               <div className="plan-card-body">
-                <h4 className="features-title">Tính năng bao gồm:</h4>
-                <ul className="features-list">
-                  {features.map((feat, idx) => (
-                    <li key={idx} className="feature-item">
-                      <span className="check-icon">✓</span>
-                      <span className="feature-text">{feat}</span>
-                    </li>
-                  ))}
-                </ul>
+                {features.length > 0 && (
+                  <>
+                    <h4 className="features-title">Tính năng bao gồm:</h4>
+                    <ul className="features-list">
+                      {features.map((feat, idx) => (
+                        <li key={idx} className="feature-item">
+                          <span className="check-icon">✓</span>
+                          <span className="feature-text">{feat}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
 
               <div className="plan-card-footer">

@@ -110,7 +110,7 @@ export default function AdminPlans() {
       price: 0,
       duration: 30,
       description: 'Mô tả gói cước',
-      features: '["ai_advanced", "meal_plan", "calorie_tracking", "no_ads", "priority_support"]',
+      features: '["meal_plan", "calorie_tracking", "no_ads", "priority_support"]',
     });
     setIsModalOpen(true);
   };

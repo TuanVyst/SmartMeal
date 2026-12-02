@@ -816,7 +816,7 @@ public static class DbInitializer
                 Duration = 0,
                 Tier = 0,
                 Description = "Gói miễn phí cơ bản để theo dõi dinh dưỡng hàng ngày.",
-                Features = "[\"ai_basic\"]",
+                Features = "[]",
                 IsDeleted = false
             },
             new Plan
@@ -827,7 +827,7 @@ public static class DbInitializer
                 Duration = 7,
                 Tier = 1,
                 Description = "Trải nghiệm đầy đủ tính năng cao cấp trong 1 tuần.",
-                Features = "[\"ai_advanced\", \"meal_plan\", \"calorie_tracking\", \"no_ads\"]",
+                Features = "[\"meal_plan\", \"calorie_tracking\", \"no_ads\"]",
                 IsDeleted = false
             },
             new Plan
@@ -838,7 +838,7 @@ public static class DbInitializer
                 Duration = 30,
                 Tier = 2,
                 Description = "Lựa chọn phổ biến nhất để duy trì thói quen ăn uống lành mạnh.",
-                Features = "[\"ai_advanced\", \"meal_plan\", \"calorie_tracking\", \"no_ads\", \"priority_support\"]",
+                Features = "[\"meal_plan\", \"calorie_tracking\", \"no_ads\", \"priority_support\"]",
                 IsDeleted = false
             },
             new Plan
@@ -849,7 +849,7 @@ public static class DbInitializer
                 Duration = 365,
                 Tier = 3,
                 Description = "Gói tiết kiệm nhất dành cho người cam kết dài hạn.",
-                Features = "[\"ai_advanced\", \"meal_plan\", \"calorie_tracking\", \"no_ads\", \"priority_support\", \"family_sharing\"]",
+                Features = "[\"meal_plan\", \"calorie_tracking\", \"no_ads\", \"priority_support\", \"family_sharing\"]",
                 IsDeleted = false
             }
         };

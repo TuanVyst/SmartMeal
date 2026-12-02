@@ -276,7 +276,7 @@ export default function Payment() {
               <div className="notice-content">
                 <h4>Trải Nghiệm Pro Trọn Vẹn</h4>
                 <p>
-                  Đăng ký gói <strong>{currentPlan.name}</strong> để mở khóa gợi ý bữa ăn AI cá nhân hóa và phân tích dinh dưỡng chuyên sâu.
+                  Đăng ký gói <strong>{currentPlan.name}</strong> để mở khóa gợi ý thực đơn cá nhân hóa và phân tích dinh dưỡng chuyên sâu.
                 </p>
               </div>
             </div>

@@ -14,14 +14,14 @@ import { notifyNutritionUpdated } from '../../utils/nutritionEvents';
 import './MealPlanSuggestion.css';
 
 const SLOT_LABELS = { breakfast: 'Bữa Sáng', lunch: 'Bữa Trưa', dinner: 'Bữa Tối' };
-const SLOT_ICONS  = { breakfast: '🌅', lunch: '☀️', dinner: '🌙' };
-const SLOT_ORDER  = ['breakfast', 'lunch', 'dinner'];
+const SLOT_ICONS = { breakfast: '🌅', lunch: '☀️', dinner: '🌙' };
+const SLOT_ORDER = ['breakfast', 'lunch', 'dinner'];
 const WEEKDAY_LABELS = ['Thứ 2', 'Thứ 3', 'Thứ 4', 'Thứ 5', 'Thứ 6', 'Thứ 7', 'Chủ Nhật'];
 
 const SLOT_COLORS = {
   breakfast: { bg: '#fef9ec', border: '#fde68a', badge: '#f59e0b', text: '#92400e', soft: '#fef3c7' },
-  lunch:     { bg: '#eff6ff', border: '#bfdbfe', badge: '#3b82f6', text: '#1e40af', soft: '#dbeafe' },
-  dinner:    { bg: '#f5f3ff', border: '#ddd6fe', badge: '#8b5cf6', text: '#5b21b6', soft: '#ede9fe' },
+  lunch: { bg: '#eff6ff', border: '#bfdbfe', badge: '#3b82f6', text: '#1e40af', soft: '#dbeafe' },
+  dinner: { bg: '#f5f3ff', border: '#ddd6fe', badge: '#8b5cf6', text: '#5b21b6', soft: '#ede9fe' },
 };
 
 const getWeekMondayKey = (dateVal) => {
@@ -374,8 +374,8 @@ export default function MealPlanSuggestion() {
     day.entries.forEach(e => {
       const key = (e.mealSlot || e.meal_slot || '').toLowerCase();
       const rawImg = e.recipeImage || e.recipe_image || e.RecipeImage || '';
-      const resolvedImg = (rawImg && rawImg.startsWith('http')) 
-        ? rawImg 
+      const resolvedImg = (rawImg && rawImg.startsWith('http'))
+        ? rawImg
         : resolveRecipeImageUrl(e.recipeName || e.recipe_name || rawImg);
       slotMap[key] = { ...e, _resolvedImg: resolvedImg };
     });
@@ -454,7 +454,7 @@ export default function MealPlanSuggestion() {
 
   const renderRightHeaderActions = () => {
     return (
-      <button 
+      <button
         className="mps-btn-create"
         onClick={() => {
           if (!canUsePro) {
@@ -572,10 +572,10 @@ export default function MealPlanSuggestion() {
                 // so it stays correct when the plan spans more than 7 days (e.g. 2 weeks).
                 const weekdayFromDate = (() => {
                   const datePart = toPlanDateKey(day.dayDate);
-                  if (!datePart) return ['T2','T3','T4','T5','T6','T7','CN'][i] || `T${i+2}`;
+                  if (!datePart) return ['T2', 'T3', 'T4', 'T5', 'T6', 'T7', 'CN'][i] || `T${i + 2}`;
                   const [y, m, d] = datePart.split('-').map(Number);
                   const jsDay = new Date(y, m - 1, d, 12, 0, 0).getDay(); // 0=Sun,1=Mon,...
-                  return ['CN','T2','T3','T4','T5','T6','T7'][jsDay];
+                  return ['CN', 'T2', 'T3', 'T4', 'T5', 'T6', 'T7'][jsDay];
                 })();
                 const weekdayShort = weekdayFromDate;
 
@@ -611,10 +611,10 @@ export default function MealPlanSuggestion() {
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '16px', flexWrap: 'wrap' }}>
                   <div className="mps-day-summary-stats">
-                    <span><FiZap size={13}/> {Math.round(selectedDay.totalCalories)} kcal</span>
+                    <span><FiZap size={13} /> {Math.round(selectedDay.totalCalories)} kcal</span>
                     {selectedDay.totalProtein > 0 && <span>🥩 {Math.round(selectedDay.totalProtein)}g đạm</span>}
-                    {selectedDay.totalCarbs   > 0 && <span>🍚 {Math.round(selectedDay.totalCarbs)}g tinh bột</span>}
-                    {selectedDay.totalFat     > 0 && <span>🫒 {Math.round(selectedDay.totalFat)}g chất béo</span>}
+                    {selectedDay.totalCarbs > 0 && <span>🍚 {Math.round(selectedDay.totalCarbs)}g tinh bột</span>}
+                    {selectedDay.totalFat > 0 && <span>🫒 {Math.round(selectedDay.totalFat)}g chất béo</span>}
                   </div>
                 </div>
               </div>
@@ -627,7 +627,7 @@ export default function MealPlanSuggestion() {
               )}
               {meals.map((meal, i) => {
                 const slotKey = meal.slotKey;
-                const colors  = SLOT_COLORS[slotKey] || SLOT_COLORS.lunch;
+                const colors = SLOT_COLORS[slotKey] || SLOT_COLORS.lunch;
                 const isToday = isTodayDate(selectedDay?.dayDate);
                 const isPastDay = isPastDateStr(selectedDay?.dayDate);
                 const isQuickGenerating = quickGenerating === slotKey;
@@ -638,7 +638,7 @@ export default function MealPlanSuggestion() {
                       key={slotKey}
                       className="mps-meal-card mps-missing-card"
                       style={{
-                        '--card-bg':     '#f8fafc',
+                        '--card-bg': '#f8fafc',
                         '--card-border': '#e2e8f0',
                         animation: `slideInRight 0.35s ease ${i * 0.08}s both`,
                       }}
@@ -671,9 +671,9 @@ export default function MealPlanSuggestion() {
                     key={meal.entry_id || i}
                     className="mps-meal-card"
                     style={{
-                      '--card-bg':     colors.bg,
+                      '--card-bg': colors.bg,
                       '--card-border': colors.border,
-                      '--badge-bg':    colors.soft,
+                      '--badge-bg': colors.soft,
                       '--badge-color': colors.text,
                       animation: `slideInRight 0.35s ease ${i * 0.08}s both`,
                     }}
@@ -756,14 +756,14 @@ export default function MealPlanSuggestion() {
               </p>
             </div>
             <div className="popup-actions" style={{ marginTop: 0 }}>
-              <button 
-                className="popup-btn-cancel" 
+              <button
+                className="popup-btn-cancel"
                 onClick={() => setMealToDelete(null)}
               >
                 Trở lại
               </button>
-              <button 
-                className="popup-btn-primary" 
+              <button
+                className="popup-btn-primary"
                 style={{ background: '#ef4444', color: 'white' }}
                 onClick={handleRemoveMeal}
               >
